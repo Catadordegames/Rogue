@@ -19,6 +19,9 @@ musicOn = True
 soundOn = True
 musicIcon = Actor("music_on", (425+9, 305+12))
 soundIcon = Actor("sound_on", (510+7,305+10))
+HeartContainer3 = Actor("heart", (50, 15))
+HeartContainer2 = Actor("heart", (50 + 60, 15))
+HeartContainer1 = Actor("heart", (50 + 60*2, 15))
 
 player = Player((WIDTH // 2, HEIGHT // 2))
 enemies = [Enemy((WIDTH // 3, HEIGHT // 3)), Enemy((100, 100)), Enemy((900, 100)), Enemy((900, 400))]
@@ -28,6 +31,7 @@ gameState = "ui"
 
 
 def draw():
+    global player
     if gameState == "ui":
         screen.clear()
         screen.blit("menu", (0,0))
@@ -35,13 +39,15 @@ def draw():
         soundIcon.draw()
         #screen.draw.rect(playButton, "black")
         #screen.draw.rect(leaveButton, "black")
-        #screen.draw.rect(musicButton, "black")
-        #screen.draw.rect(soundButton, "black")
-        
-        
     elif gameState == "playing":
         screen.clear()
         screen.blit("background", (0,0))
+        if player.health >= 3:    
+            HeartContainer1.draw()
+        if player.health >= 2:
+            HeartContainer2.draw()
+        if player.health >= 1:
+            HeartContainer3.draw()        
         player.draw()
         for enemy in enemies:
             enemy.draw()
@@ -101,17 +107,17 @@ def on_mouse_down(pos):
         if musicOn:
             music.pause()
             musicOn = False
-            musicIcon.image = "music_off"  # Muda a imagem aqui
+            musicIcon.image = "music_off" 
         else:
             music.unpause()
             musicOn = True
-            musicIcon.image = "music_on"  # Muda a imagem aqui
+            musicIcon.image = "music_on" 
     elif gameState == "ui" and soundIcon.collidepoint(pos):
         if soundOn:
             soundOn = False
-            soundIcon.image = "sound_off" # Muda a imagem aqui
+            soundIcon.image = "sound_off"
         else:
             soundOn = True
-            soundIcon.image = "sound_on"   # Muda a imagem aqui
+            soundIcon.image = "sound_on"  
         
 pgzrun.go()
