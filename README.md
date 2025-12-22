@@ -11,7 +11,7 @@
 * **🎶 Controles de Áudio:** Opções de menu para ligar e desligar a música e os efeitos sonoros.
 * **🎯 Detecção de Colisão:** Sistema preciso para dano de ataque e colisão com inimigos.
 * **👾 Múltiplos Estados de Jogo:** Telas de menu, vitória e "Game Over".
-* **❤️ Sistema de Vida:** O jogador possui uma barra de vida que diminui ao receber dano.
+* **❤️ Sistema de Vida:** O jogador possui uma barra de vida que diminui ao receber dano. (UI em desenvolvimento)
 
 ---
 
